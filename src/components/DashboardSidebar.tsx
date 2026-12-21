@@ -150,7 +150,7 @@ function SidebarContent({
       </div>
 
       {/* Scrollable Navigation Body */}
-      <div className="modal-scroll flex-1 overflow-y-auto px-3 py-4 space-y-6">
+      <div className="modal-scroll flex-1 overflow-y-auto overscroll-contain px-3 py-4 space-y-6">
         {/* Primary Views */}
         <nav aria-label="Dashboard sections" className="space-y-1">
           {DASHBOARD_VIEWS.map(({ id, label, Icon }) => {
@@ -318,7 +318,6 @@ function SidebarContent({
           }}
           onClick={(e) => {
             onOpenDetails(e.currentTarget);
-            onCloseMobile?.();
           }}
           whileTap={TAP_FEEDBACK}
           className="flex h-9 w-full cursor-pointer items-center justify-between rounded-lg border border-[var(--border-card)] bg-surface px-3 text-[13px] font-medium text-primary transition-colors duration-150 hover:border-secondary disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
@@ -355,7 +354,11 @@ export function DashboardSidebar(props: DashboardSidebarProps) {
       {/* Mobile Slide-Over Drawer (lazy-loaded with Radix Dialog on first open) */}
       {(drawerMounted || props.mobileOpen) && (
         <Suspense fallback={null}>
-          <MobileSidebarDrawer open={props.mobileOpen} onOpenChange={props.onMobileOpenChange}>
+          <MobileSidebarDrawer
+            open={props.mobileOpen}
+            onOpenChange={props.onMobileOpenChange}
+            lockOpen={props.detailsOpen}
+          >
             <SidebarContent
               {...props}
               isMobileDrawer

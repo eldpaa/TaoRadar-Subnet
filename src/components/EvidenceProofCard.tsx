@@ -66,11 +66,11 @@ export function EvidenceProofCard({
       className={cn("apple-card flex min-w-0 flex-col gap-5 p-5 sm:p-6", className)}
     >
       <div className="flex items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 text-[15px] font-semibold tracking-[-0.015em] text-primary sm:text-[16px]">
+        <h2 className="flex min-w-0 items-center gap-2 text-[15px] font-semibold tracking-[-0.015em] text-primary sm:text-[16px]">
           <Globe className="size-4 shrink-0 stroke-[1.6] text-secondary" aria-hidden="true" />
-          <span>Public Evidence &amp; Signals (SN22)</span>
+          <span className="truncate">Public Evidence &amp; Signals (SN22)</span>
         </h2>
-        <span className="rounded-full border border-[var(--border-card)] bg-surface px-2.5 py-0.5 font-sans text-[12px] font-medium tabular-nums text-secondary">
+        <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-[var(--border-card)] bg-surface px-2.5 py-0.5 font-sans text-[12px] font-medium tabular-nums text-secondary">
           {totalCount} item{totalCount === 1 ? "" : "s"}
         </span>
       </div>

@@ -107,7 +107,7 @@ export function PipelineDetailsModal({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={reducedMotion ? { duration: 0.15 } : LUXURIOUS_SPRING}
-                className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs"
+                className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-xs"
               />
             </Dialog.Overlay>
           )}
@@ -171,7 +171,7 @@ export function PipelineDetailsModal({
                 animate="animate"
                 exit="exit"
                 style={{ willChange: "left, top, width, height, border-radius, opacity" }}
-                className="fixed z-50 flex flex-col overflow-hidden border border-[var(--border-card)] bg-card text-primary outline-none"
+                className="fixed z-[60] flex flex-col overflow-hidden border border-[var(--border-card)] bg-card text-primary outline-none"
               >
                 {/* Shared Header Layer: Title + Logo travel symmetrically out of & back into the small button */}
                 <motion.div
@@ -206,7 +206,7 @@ export function PipelineDetailsModal({
                   exit="exit"
                   className="relative flex shrink-0 items-center"
                 >
-                  <div className="min-w-0 flex-1 pr-12">
+                  <div className="min-w-0 flex-1 pr-14 sm:pr-12">
                     <motion.div
                       initial={
                         reducedMotion
@@ -228,14 +228,14 @@ export function PipelineDetailsModal({
                             }
                       }
                       style={{ transformOrigin: "left center", willChange: "transform" }}
-                      className="inline-flex items-center whitespace-nowrap"
+                      className="inline-flex max-w-full items-center"
                     >
-                      <Dialog.Title className="flex items-center gap-2 text-[16px] leading-snug font-semibold tracking-[-0.015em] text-primary">
+                      <Dialog.Title className="flex min-w-0 items-center gap-2 text-[14px] leading-snug font-semibold tracking-[-0.015em] text-primary sm:text-[16px]">
                         <SlidersHorizontal
                           className="size-4 shrink-0 stroke-[1.6] text-secondary"
                           aria-hidden="true"
                         />
-                        <span>Pipeline Telemetry &amp; Risk Formula</span>
+                        <span className="truncate">Pipeline Telemetry &amp; Risk Formula</span>
                       </Dialog.Title>
                     </motion.div>
 

@@ -154,6 +154,7 @@ a,
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+  pointer-events: none;
 }
 
 ::view-transition-old(root) {
@@ -162,6 +163,7 @@ a,
 
 ::view-transition-new(root) {
   z-index: 2;
+  will-change: clip-path;
 }
 
 html.theme-transitioning,

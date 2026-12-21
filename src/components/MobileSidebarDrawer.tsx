@@ -5,18 +5,26 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 interface MobileSidebarDrawerProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  lockOpen?: boolean;
   children: ReactNode;
 }
 
 export function MobileSidebarDrawer({
   open,
   onOpenChange,
+  lockOpen = false,
   children,
 }: MobileSidebarDrawerProps) {
   const reducedMotion = useReducedMotion();
 
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+    <Dialog.Root
+      open={open}
+      onOpenChange={(next) => {
+        if (!next && lockOpen) return;
+        onOpenChange(next);
+      }}
+    >
       <Dialog.Portal forceMount>
         <AnimatePresence>
           {open && (
@@ -34,7 +42,20 @@ export function MobileSidebarDrawer({
 
         <AnimatePresence>
           {open && (
-            <Dialog.Content key="drawer-panel" asChild forceMount>
+            <Dialog.Content
+              key="drawer-panel"
+              asChild
+              forceMount
+              onPointerDownOutside={(e) => {
+                if (lockOpen) e.preventDefault();
+              }}
+              onInteractOutside={(e) => {
+                if (lockOpen) e.preventDefault();
+              }}
+              onEscapeKeyDown={(e) => {
+                if (lockOpen) e.preventDefault();
+              }}
+            >
               <motion.aside
                 aria-label="Mobile navigation drawer"
                 initial={reducedMotion ? { opacity: 0 } : { x: "-100%" }}

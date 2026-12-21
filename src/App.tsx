@@ -60,7 +60,8 @@ export function App() {
   const detailsTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   const abortRef = useRef<AbortController | null>(null);
-  const skeletonTimerRef = useRef<number | null>(null);
+  const reportCacheRef = useRef<Map<number, SubnetDueDiligenceReport>>(new Map());
+  const hasReportRef = useRef<boolean>(false);
   const themeTransitionSeqRef = useRef<number>(0);
   const mainRef = useRef<HTMLElement | null>(null);
   const reducedMotion = useReducedMotion();
@@ -69,7 +70,7 @@ export function App() {
 
   useElasticOverscroll({ contentRef: mainRef, maxOffset: 34 });
 
-  const applyThemeDom = useCallback((nextTheme: ThemeMode) => {
+  const applyThemeDom = useCallback((nextTheme: ThemeMode, persist = true) => {
     const isDark = nextTheme === "dark";
     document.documentElement.classList.toggle("dark", isDark);
     document.documentElement.style.colorScheme = nextTheme;
@@ -77,9 +78,11 @@ export function App() {
     if (themeMeta) {
       themeMeta.setAttribute("content", isDark ? "#000000" : "#F5F5F7");
     }
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
-    } catch {}
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+      } catch {}
+    }
   }, []);
 
   const handleToggleTheme = useCallback(
@@ -93,7 +96,7 @@ export function App() {
       };
 
       if (reducedMotion || typeof doc.startViewTransition !== "function") {
-        applyThemeDom(nextTheme);
+        applyThemeDom(nextTheme, true);
         setTheme(nextTheme);
         return;
       }
@@ -107,15 +110,12 @@ export function App() {
 
       root.classList.add("theme-transitioning");
       const transition = doc.startViewTransition(() => {
-        applyThemeDom(nextTheme);
+        applyThemeDom(nextTheme, false);
         flushSync(() => setTheme(nextTheme));
       });
 
       transition.ready
         .then(() => {
-          if (themeTransitionSeqRef.current === seq) {
-            root.classList.remove("theme-transitioning");
-          }
           root.animate(
             {
               clipPath: [
@@ -138,6 +138,9 @@ export function App() {
           if (themeTransitionSeqRef.current === seq) {
             root.classList.remove("theme-transitioning");
           }
+          try {
+            localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+          } catch {}
         })
         .catch(() => {});
     },
@@ -145,8 +148,8 @@ export function App() {
   );
 
   useEffect(() => {
-    applyThemeDom(theme);
-  }, [theme, applyThemeDom]);
+    applyThemeDom(readInitialTheme(), false);
+  }, [applyThemeDom]);
 
   useEffect(() => {
     setCooldownLeft(
@@ -165,10 +168,6 @@ export function App() {
   const loadReport = useCallback(
     async (netuid: number, options: { refresh?: boolean } = {}) => {
       abortRef.current?.abort();
-      if (skeletonTimerRef.current !== null) {
-        window.clearTimeout(skeletonTimerRef.current);
-        skeletonTimerRef.current = null;
-      }
       const controller = new AbortController();
       abortRef.current = controller;
 
@@ -176,16 +175,25 @@ export function App() {
       recordVisit(netuid);
       setError(null);
       setRefreshError(null);
+
+      if (!options.refresh) {
+        const cached = reportCacheRef.current.get(netuid);
+        if (cached) {
+          hasReportRef.current = true;
+          setReport(cached);
+          setLoading(false);
+          setSwitching(false);
+          return;
+        }
+      }
+
       if (options.refresh) {
         setRefreshing(true);
-      } else {
+      } else if (hasReportRef.current) {
+        // Keep the current dashboard mounted while fetching so counters, meters, and rosette glide smoothly.
         setSwitching(true);
-        skeletonTimerRef.current = window.setTimeout(() => {
-          if (!controller.signal.aborted) {
-            setReport(null);
-            setLoading(true);
-          }
-        }, 180);
+      } else {
+        setLoading(true);
       }
 
       try {
@@ -194,21 +202,16 @@ export function App() {
           signal: controller.signal,
         });
         if (controller.signal.aborted) return;
-        if (skeletonTimerRef.current !== null) {
-          window.clearTimeout(skeletonTimerRef.current);
-          skeletonTimerRef.current = null;
-        }
+        reportCacheRef.current.set(netuid, data);
+        hasReportRef.current = true;
         setReport(data);
       } catch (err) {
         if (controller.signal.aborted) return;
-        if (skeletonTimerRef.current !== null) {
-          window.clearTimeout(skeletonTimerRef.current);
-          skeletonTimerRef.current = null;
-        }
         const msg = err instanceof Error ? err.message : "Failed to load subnet report";
         if (options.refresh) {
           setRefreshError(msg);
         } else {
+          hasReportRef.current = false;
           setReport(null);
           setError(msg);
         }
@@ -238,10 +241,6 @@ export function App() {
     return () => {
       active = false;
       abortRef.current?.abort();
-      if (skeletonTimerRef.current !== null) {
-        window.clearTimeout(skeletonTimerRef.current);
-        skeletonTimerRef.current = null;
-      }
     };
   }, [loadReport]);
 
