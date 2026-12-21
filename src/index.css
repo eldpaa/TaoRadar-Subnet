@@ -1,0 +1,345 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-canvas: var(--bg-canvas);
+  --color-card: var(--bg-card);
+  --color-surface: var(--bg-subtle);
+  --color-subtle: var(--border-card);
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-btn-bg: var(--btn-primary-bg);
+  --color-btn-fg: var(--btn-primary-fg);
+  --color-risk-low: var(--risk-low);
+  --color-risk-medium: var(--risk-medium);
+  --color-risk-high: var(--risk-high);
+  --color-risk-low-text: var(--risk-low-text);
+  --color-risk-medium-text: var(--risk-medium-text);
+  --color-risk-high-text: var(--risk-high-text);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+:root {
+  --bg-canvas: #F5F5F7;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F5F5F7;
+  --border-card: #D2D2D7;
+  --text-primary: #1D1D1F;
+  --text-secondary: #6E6E73;
+  --btn-primary-bg: #1D1D1F;
+  --btn-primary-fg: #FFFFFF;
+  --risk-low: #8E8E93;
+  --risk-medium: #A2845E;
+  --risk-high: #1D1D1F;
+  --risk-low-text: #8E8E93;
+  --risk-medium-text: #A2845E;
+  --risk-high-text: #1D1D1F;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-fluid: cubic-bezier(0.32, 1.35, 0.45, 1);
+  --ease-liquid: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.dark {
+  --bg-canvas: #000000;
+  --bg-card: #1C1C1E;
+  --bg-subtle: #2C2C2E;
+  --border-card: #38383A;
+  --text-primary: #F5F5F7;
+  --text-secondary: #8E8E93;
+  --btn-primary-bg: #FFFFFF;
+  --btn-primary-fg: #000000;
+  --risk-low: #AEAEB2;
+  --risk-medium: #AC8E68;
+  --risk-high: #F5F5F7;
+  --risk-low-text: #AEAEB2;
+  --risk-medium-text: #AC8E68;
+  --risk-high-text: #F5F5F7;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  font-optical-sizing: auto;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+button,
+a,
+[role="button"],
+[role="tab"],
+[role="switch"] {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* Apple Flat Card: surface separation + 1px hairline border + 16px radius, zero heavy shadow */
+.apple-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.apple-dock {
+  background-color: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+.dark .apple-dock {
+  background-color: rgba(28, 28, 30, 0.86);
+}
+
+/* Apple Spotlight Glass Capsule (Top Bar Search Trigger, no ⌘K badge) */
+.spotlight-capsule {
+  background-color: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--border-card);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  transition:
+    border-color 160ms var(--ease-out),
+    background-color 160ms var(--ease-out);
+}
+
+.dark .spotlight-capsule {
+  background-color: rgba(28, 28, 30, 0.86);
+  border-color: var(--border-card);
+}
+
+.spotlight-capsule-arrow {
+  transition: transform 160ms var(--ease-out);
+}
+
+/* Circular View Transition reveal for Dark <-> Light switching */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: none !important;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.modal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(142, 142, 147, 0.35) transparent;
+}
+
+/* Ultra-thin transparent scrollbar for Command Palette (keeps left/right edges mathematically symmetrical) */
+.command-scroll::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+.command-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.command-scroll::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.command-scroll::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 9999px;
+}
+
+.command-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(142, 142, 147, 0.32);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .command-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(142, 142, 147, 0.32) transparent;
+  }
+}
+
+/* Predetermined continuous orbit spin (compositor-thread CSS animation) */
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-spin {
+  animation-name: orbit-spin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* Methodology Icon Morphing: 3 sliders -> symmetric X */
+.methodology-morph-icon .morph-bar,
+.methodology-morph-icon .morph-tick {
+  transform-box: view-box;
+  transition:
+    transform 300ms var(--ease-in-out) 160ms,
+    opacity 200ms var(--ease-out) 160ms;
+}
+
+.methodology-morph-icon[data-open="true"] .morph-bar,
+.methodology-morph-icon[data-open="true"] .morph-tick {
+  transition-delay: 0ms;
+}
+
+.methodology-morph-icon .morph-bar-top {
+  transform-origin: 12px 5px;
+}
+
+.methodology-morph-icon .morph-bar-mid {
+  transform-origin: 12px 12px;
+}
+
+.methodology-morph-icon .morph-bar-bot {
+  transform-origin: 12px 19px;
+}
+
+.methodology-morph-icon .morph-tick-top {
+  transform-origin: 14px 5px;
+}
+
+.methodology-morph-icon .morph-tick-mid {
+  transform-origin: 8px 12px;
+}
+
+.methodology-morph-icon .morph-tick-bot {
+  transform-origin: 16px 19px;
+}
+
+.methodology-morph-icon[data-open="true"] .morph-bar-top {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.methodology-morph-icon[data-open="true"] .morph-bar-mid {
+  transform: scaleX(0.2);
+  opacity: 0;
+}
+
+.methodology-morph-icon[data-open="true"] .morph-bar-bot {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.methodology-morph-icon[data-open="true"] .morph-tick {
+  transform: scaleY(0.2);
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-capsule:hover {
+    background-color: var(--bg-card);
+    border-color: var(--text-secondary);
+  }
+
+  .spotlight-capsule:hover .spotlight-capsule-icon,
+  .spotlight-capsule:hover .spotlight-capsule-placeholder {
+    color: var(--text-primary);
+  }
+
+  .spotlight-capsule:hover .spotlight-capsule-arrow {
+    transform: translateX(2px);
+  }
+
+  .sidebar-nav-item:hover {
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+  }
+
+  .eth-link:hover {
+    color: var(--text-primary);
+    text-decoration-color: var(--text-primary);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .apple-dock,
+  .spotlight-capsule {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: var(--bg-card);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .methodology-morph-icon .morph-bar,
+  .methodology-morph-icon .morph-tick {
+    transition: opacity 150ms ease 0ms;
+  }
+
+  .spotlight-capsule:hover .spotlight-capsule-arrow {
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+  }
+}

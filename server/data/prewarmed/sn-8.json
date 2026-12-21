@@ -1,0 +1,88 @@
+{
+  "netuid": 8,
+  "subnetName": "Vanta",
+  "generatedAt": "2026-12-11T10:41:07.697Z",
+  "cached": true,
+  "cacheSource": "prewarmed",
+  "subnetsUsed": [],
+  "providerMeta": [
+    {
+      "id": "subtensor-rpc",
+      "status": "ok",
+      "latencyMs": 4752,
+      "note": "SN8 Vanta"
+    },
+    {
+      "id": "taostats-api",
+      "status": "skipped",
+      "latencyMs": 0,
+      "note": "TAOSTATS_API_KEY not configured (MVP uses free Subtensor RPC)"
+    },
+    {
+      "id": "SN22-Desearch",
+      "status": "failed",
+      "latencyMs": 364,
+      "note": "Both Desearch queries failed"
+    },
+    {
+      "id": "SN64-Chutes",
+      "status": "failed",
+      "latencyMs": 626,
+      "note": "Chutes HTTP 402 (model google/gemma-4-26B-A4B-it-TEE)"
+    },
+    {
+      "id": "SN-Third",
+      "status": "skipped",
+      "latencyMs": 0,
+      "note": "Third subnet slot not configured"
+    }
+  ],
+  "warnings": [
+    "SN22 web search failed: Desearch /web HTTP 402",
+    "SN22 social search failed: Desearch /twitter HTTP 402",
+    "SN64 synthesis unavailable: Chutes HTTP 402 (model google/gemma-4-26B-A4B-it-TEE)"
+  ],
+  "risk": {
+    "score": 60,
+    "level": "MEDIUM",
+    "breakdown": [
+      {
+        "label": "Validator stake concentration",
+        "delta": 10,
+        "reason": "High validator stake concentration (>70% in top 3)"
+      },
+      {
+        "label": "Public GitHub/docs",
+        "delta": 15,
+        "reason": "No public GitHub or docs link verified"
+      },
+      {
+        "label": "Miner decentralization",
+        "delta": -10,
+        "reason": "Healthy decentralized miner emission distribution"
+      },
+      {
+        "label": "Neuron participation",
+        "delta": -5,
+        "reason": "Strong active neuron participation"
+      }
+    ]
+  },
+  "onChain": {
+    "netuid": 8,
+    "subnetName": "Vanta",
+    "ownerAddress": "5F6tnxzAAxbhaWRmeUmB63JEM3VXBNSmqb3AwYJVDStQjw8y",
+    "activeNeurons": 256,
+    "maxNeurons": 256,
+    "emissionSharePct": 2.3,
+    "totalStakeTao": 93952.664798971,
+    "topMinerEmissionSharePct": 10.7,
+    "topValidatorStakeSharePct": 96.8,
+    "explorerSubnetUrl": "https://taostats.io/subnets/8",
+    "explorerOwnerUrl": "https://taostats.io/account/5F6tnxzAAxbhaWRmeUmB63JEM3VXBNSmqb3AwYJVDStQjw8y",
+    "source": "subtensor-rpc",
+    "fetchedAt": "2026-12-11T10:41:07.069Z"
+  },
+  "evidence": null,
+  "synthesis": null
+}

@@ -1,0 +1,10 @@
+.env
+.env.local
+.env.*.local
+.cache/
+.vite-win/
+.vite-linux/
+node_modules/
+dist/
+.vercel/
+*.tsbuildinfo

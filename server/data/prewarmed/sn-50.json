@@ -1,0 +1,83 @@
+{
+  "netuid": 50,
+  "subnetName": "Synth",
+  "generatedAt": "2026-12-11T10:41:02.307Z",
+  "cached": true,
+  "cacheSource": "prewarmed",
+  "subnetsUsed": [],
+  "providerMeta": [
+    {
+      "id": "subtensor-rpc",
+      "status": "ok",
+      "latencyMs": 7020,
+      "note": "SN50 Synth"
+    },
+    {
+      "id": "taostats-api",
+      "status": "skipped",
+      "latencyMs": 0,
+      "note": "TAOSTATS_API_KEY not configured (MVP uses free Subtensor RPC)"
+    },
+    {
+      "id": "SN22-Desearch",
+      "status": "failed",
+      "latencyMs": 360,
+      "note": "Both Desearch queries failed"
+    },
+    {
+      "id": "SN64-Chutes",
+      "status": "failed",
+      "latencyMs": 461,
+      "note": "Chutes HTTP 402 (model google/gemma-4-26B-A4B-it-TEE)"
+    },
+    {
+      "id": "SN-Third",
+      "status": "skipped",
+      "latencyMs": 0,
+      "note": "Third subnet slot not configured"
+    }
+  ],
+  "warnings": [
+    "SN22 web search failed: Desearch /web HTTP 402",
+    "SN22 social search failed: Desearch /twitter HTTP 402",
+    "SN64 synthesis unavailable: Chutes HTTP 402 (model google/gemma-4-26B-A4B-it-TEE)"
+  ],
+  "risk": {
+    "score": 70,
+    "level": "HIGH",
+    "breakdown": [
+      {
+        "label": "Validator stake concentration",
+        "delta": 10,
+        "reason": "High validator stake concentration (>70% in top 3)"
+      },
+      {
+        "label": "Public GitHub/docs",
+        "delta": 15,
+        "reason": "No public GitHub or docs link verified"
+      },
+      {
+        "label": "Neuron participation",
+        "delta": -5,
+        "reason": "Strong active neuron participation"
+      }
+    ]
+  },
+  "onChain": {
+    "netuid": 50,
+    "subnetName": "Synth",
+    "ownerAddress": "5DxyiWpGqN5xXiczXcEGph51BcgTqcYKD5GKZqoACuc2sJkD",
+    "activeNeurons": 256,
+    "maxNeurons": 256,
+    "emissionSharePct": 0.4,
+    "totalStakeTao": 13013.24899102,
+    "topMinerEmissionSharePct": 44.8,
+    "topValidatorStakeSharePct": 97.4,
+    "explorerSubnetUrl": "https://taostats.io/subnets/50",
+    "explorerOwnerUrl": "https://taostats.io/account/5DxyiWpGqN5xXiczXcEGph51BcgTqcYKD5GKZqoACuc2sJkD",
+    "source": "subtensor-rpc",
+    "fetchedAt": "2026-12-11T10:41:01.844Z"
+  },
+  "evidence": null,
+  "synthesis": null
+}
