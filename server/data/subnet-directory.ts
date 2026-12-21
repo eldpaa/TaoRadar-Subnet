@@ -1,4 +1,4 @@
-import type { SubnetDirectoryItem } from "../../shared/schema";
+import type { SubnetDirectoryItem } from "../../shared/schema.js";
 
 /** Verified live mainnet metadata (Dec 2026, see FRAMEWORK.md Section 3). */
 export const SUBNET_DIRECTORY: SubnetDirectoryItem[] = [

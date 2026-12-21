@@ -1,9 +1,9 @@
 import { join } from "node:path";
 import { z } from "zod";
-import { SubnetDueDiligenceReportSchema, type CacheSource, type SubnetDueDiligenceReport } from "../shared/schema";
-import type { ServerConfig } from "./config";
-import { parseJsonSafe, readLocalJson, tryWriteLocalJson } from "./local-json";
-import { runUpstashCommand, toUpstashConfig } from "./upstash";
+import { SubnetDueDiligenceReportSchema, type CacheSource, type SubnetDueDiligenceReport } from "../shared/schema.js";
+import type { ServerConfig } from "./config.js";
+import { parseJsonSafe, readLocalJson, tryWriteLocalJson } from "./local-json.js";
+import { runUpstashCommand, toUpstashConfig } from "./upstash.js";
 
 // Resolved from the project root (cwd) so it also works when Vercel bundles the function.
 export const DEFAULT_PREWARMED_DIR = join(process.cwd(), "server", "data", "prewarmed");

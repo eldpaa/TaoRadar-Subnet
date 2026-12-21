@@ -4,7 +4,7 @@ import type {
   RiskAssessment,
   RiskFactor,
   SubnetOnChainMetrics,
-} from "../shared/schema";
+} from "../shared/schema.js";
 
 export interface RiskInput {
   onChain: SubnetOnChainMetrics | null;

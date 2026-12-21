@@ -1,4 +1,4 @@
-import { handleFeedback, handleHealth, handleReport, handleSubnets, type Handler } from "./http-handlers";
+import { handleFeedback, handleHealth, handleReport, handleSubnets, type Handler } from "./http-handlers.js";
 
 const PORT = Number(process.env.API_PORT ?? 3001);
 

@@ -1,4 +1,4 @@
-import type { OnChainProvider, ProviderFactoryOptions } from "./types";
+import type { OnChainProvider, ProviderFactoryOptions } from "./types.js";
 
 export function createTaostatsProvider({ config }: ProviderFactoryOptions): OnChainProvider {
   return async () => {

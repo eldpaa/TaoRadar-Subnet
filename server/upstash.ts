@@ -1,4 +1,4 @@
-import type { ServerConfig } from "./config";
+import type { ServerConfig } from "./config.js";
 
 const DEFAULT_TIMEOUT_MS = 2500;
 

@@ -2,14 +2,14 @@ import {
   ChutesSynthesisSchema,
   type ChutesSynthesisResult,
   type DesearchEvidenceBundle,
-} from "../../shared/schema";
-import { withAbortTimeout } from "../upstash";
+} from "../../shared/schema.js";
+import { withAbortTimeout } from "../upstash.js";
 import {
   createMetaTracker,
   type ProviderFactoryOptions,
   type SynthesisProvider,
   type SynthesisProviderInput,
-} from "./types";
+} from "./types.js";
 
 const CHUTES_URL = "https://llm.chutes.ai/v1/chat/completions";
 const CHUTES_TIMEOUT_MS = 20_000;

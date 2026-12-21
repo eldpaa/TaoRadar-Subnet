@@ -1,4 +1,4 @@
-import { runUpstashCommand, runUpstashPipeline, type UpstashConfig } from "./upstash";
+import { runUpstashCommand, runUpstashPipeline, type UpstashConfig } from "./upstash.js";
 
 export interface RateLimitDecision {
   allowed: boolean;

@@ -1,7 +1,7 @@
 import { ApiPromise, WsProvider } from "@polkadot/api";
-import type { SubnetOnChainMetrics } from "../../shared/schema";
-import { resolveSubnetName } from "../data/subnet-directory";
-import { createMetaTracker, type OnChainProvider, type ProviderFactoryOptions } from "./types";
+import type { SubnetOnChainMetrics } from "../../shared/schema.js";
+import { resolveSubnetName } from "../data/subnet-directory.js";
+import { createMetaTracker, type OnChainProvider, type ProviderFactoryOptions } from "./types.js";
 
 const RPC_TIMEOUT_MS = 8_000;
 const VALIDATOR_BUDGET_RESERVE_MS = 600;

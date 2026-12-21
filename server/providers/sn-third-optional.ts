@@ -1,5 +1,5 @@
-import type { ProviderExecutionMeta } from "../../shared/schema";
-import type { ProviderFactoryOptions, ThirdSubnetProvider } from "./types";
+import type { ProviderExecutionMeta } from "../../shared/schema.js";
+import type { ProviderFactoryOptions, ThirdSubnetProvider } from "./types.js";
 
 export function createThirdSubnetProvider({ config }: ProviderFactoryOptions): ThirdSubnetProvider {
   return async () => {

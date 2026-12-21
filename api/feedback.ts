@@ -1,1 +1,1 @@
-export { handleFeedback as POST } from "../server/http-handlers";
+export { handleFeedback as POST } from "../server/http-handlers.js";

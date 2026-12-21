@@ -6,19 +6,19 @@ import {
   type HealthResponse,
   type SubnetDueDiligenceReport,
   type SubnetsResponse,
-} from "../shared/schema";
-import { getConfig, getPublicProviderHealth, type ServerConfig } from "./config";
-import { PREWARMED_NETUIDS, SUBNET_DIRECTORY } from "./data/subnet-directory";
-import { FeedbackStore } from "./feedback";
+} from "../shared/schema.js";
+import { getConfig, getPublicProviderHealth, type ServerConfig } from "./config.js";
+import { PREWARMED_NETUIDS, SUBNET_DIRECTORY } from "./data/subnet-directory.js";
+import { FeedbackStore } from "./feedback.js";
 import {
   AllProvidersFailedError,
   InvalidNetuidError,
   RateLimitExceededError,
   createReportOrchestrator,
   type GenerateReportOptions,
-} from "./orchestrator";
-import { IpWindowRateLimiter } from "./rate-limit";
-import { toUpstashConfig } from "./upstash";
+} from "./orchestrator.js";
+import { IpWindowRateLimiter } from "./rate-limit.js";
+import { toUpstashConfig } from "./upstash.js";
 
 const MAX_FEEDBACK_BODY_BYTES = 4096;
 const MAX_IP_LENGTH = 45;

@@ -1,1 +1,1 @@
-export { handleSubnets as GET } from "../server/http-handlers";
+export { handleSubnets as GET } from "../server/http-handlers.js";

@@ -1,10 +1,10 @@
 import { join } from "node:path";
 import { z } from "zod";
-import { FeedbackCountsSchema, type FeedbackCounts, type FeedbackRequest } from "../shared/schema";
-import { DEFAULT_CACHE_DIR } from "./cache";
-import type { ServerConfig } from "./config";
-import { readLocalJson, tryWriteLocalJson } from "./local-json";
-import { runUpstashPipeline, toUpstashConfig } from "./upstash";
+import { FeedbackCountsSchema, type FeedbackCounts, type FeedbackRequest } from "../shared/schema.js";
+import { DEFAULT_CACHE_DIR } from "./cache.js";
+import type { ServerConfig } from "./config.js";
+import { readLocalJson, tryWriteLocalJson } from "./local-json.js";
+import { runUpstashPipeline, toUpstashConfig } from "./upstash.js";
 
 const MAX_STORED_NOTES = 200;
 

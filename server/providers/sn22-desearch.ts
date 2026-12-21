@@ -1,5 +1,5 @@
-import type { DesearchEvidenceBundle, EvidenceItem } from "../../shared/schema";
-import { createMetaTracker, type EvidenceProvider, type ProviderFactoryOptions } from "./types";
+import type { DesearchEvidenceBundle, EvidenceItem } from "../../shared/schema.js";
+import { createMetaTracker, type EvidenceProvider, type ProviderFactoryOptions } from "./types.js";
 
 const DESEARCH_BASE = "https://api.desearch.ai";
 const TOTAL_TIMEOUT_MS = 12_000;

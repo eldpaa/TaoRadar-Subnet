@@ -1,1 +1,1 @@
-export { handleReport as GET } from "../server/http-handlers";
+export { handleReport as GET } from "../server/http-handlers.js";

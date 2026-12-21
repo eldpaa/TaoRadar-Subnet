@@ -4,8 +4,8 @@ import type {
   EvidenceItem,
   ProviderExecutionMeta,
   SubnetOnChainMetrics,
-} from "../../shared/schema";
-import type { ServerConfig } from "../config";
+} from "../../shared/schema.js";
+import type { ServerConfig } from "../config.js";
 
 export interface OnChainProviderResult {
   metrics: SubnetOnChainMetrics | null;

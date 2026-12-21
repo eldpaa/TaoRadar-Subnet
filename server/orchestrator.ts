@@ -3,24 +3,24 @@ import {
   SubnetDueDiligenceReportSchema,
   type ProviderExecutionMeta,
   type SubnetDueDiligenceReport,
-} from "../shared/schema";
-import { ReportCache } from "./cache";
-import { getConfig, type ServerConfig } from "./config";
-import { getSubnetDirectoryItem, resolveSubnetName } from "./data/subnet-directory";
-import { createSubtensorProvider } from "./providers/onchain-subtensor";
-import { createTaostatsProvider } from "./providers/onchain-taostats";
-import { createThirdSubnetProvider } from "./providers/sn-third-optional";
-import { createDesearchEvidenceProvider } from "./providers/sn22-desearch";
-import { createChutesSynthesisProvider } from "./providers/sn64-chutes";
+} from "../shared/schema.js";
+import { ReportCache } from "./cache.js";
+import { getConfig, type ServerConfig } from "./config.js";
+import { getSubnetDirectoryItem, resolveSubnetName } from "./data/subnet-directory.js";
+import { createSubtensorProvider } from "./providers/onchain-subtensor.js";
+import { createTaostatsProvider } from "./providers/onchain-taostats.js";
+import { createThirdSubnetProvider } from "./providers/sn-third-optional.js";
+import { createDesearchEvidenceProvider } from "./providers/sn22-desearch.js";
+import { createChutesSynthesisProvider } from "./providers/sn64-chutes.js";
 import type {
   EvidenceProvider,
   OnChainProvider,
   SynthesisProvider,
   ThirdSubnetProvider,
-} from "./providers/types";
-import { ForceRefreshRateLimiter, IpWindowRateLimiter } from "./rate-limit";
-import { calculateRiskAssessment } from "./risk-engine";
-import { toUpstashConfig } from "./upstash";
+} from "./providers/types.js";
+import { ForceRefreshRateLimiter, IpWindowRateLimiter } from "./rate-limit.js";
+import { calculateRiskAssessment } from "./risk-engine.js";
+import { toUpstashConfig } from "./upstash.js";
 
 export class InvalidNetuidError extends Error {
   constructor(netuid: unknown) {
